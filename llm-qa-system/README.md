@@ -1,11 +1,11 @@
-# 🧠 地端 LLM 問答系統
+# 地端 LLM 問答系統
 
 > 基於 **Ollama + FastAPI** 的本地 LLM 問答系統  
 > 所有推理完全在本機執行，不依賴任何雲端服務
 
 ---
 
-## 📋 目錄
+## 目錄
 
 - [系統需求](#-系統需求)
 - [快速開始](#-快速開始)
@@ -16,7 +16,7 @@
 
 ---
 
-## 💻 系統需求
+## 系統需求
 
 | 項目 | 最低需求 |
 |------|----------|
@@ -26,8 +26,6 @@
 | Ollama | 最新版本 |
 
 ---
-
-## 🚀 快速開始
 
 ### 1. 安裝 Ollama
 
@@ -61,7 +59,7 @@ pip install -r requirements.txt
 
 ### 4. 啟動後端
 
-> ⚡ 後端直接執行 Python 檔案，不需透過終端機額外指令
+> 後端直接執行 Python 檔案，不需透過終端機額外指令
 
 ```bash
 cd backend
@@ -70,9 +68,9 @@ python main.py
 
 啟動後會看到：
 ```
-🚀 啟動地端 LLM 問答系統後端...
-📖 API 文件: http://localhost:8000/docs
-🔗 前端介面: 請開啟 frontend/index.html
+啟動地端 LLM 問答系統後端...
+API 文件: http://localhost:8000/docs
+前端介面: 請開啟 frontend/index.html
 INFO: Uvicorn running on http://0.0.0.0:8000
 ```
 
@@ -115,7 +113,7 @@ llm-qa-system/
 AVAILABLE_MODELS = [
     # ... 現有模型 ...
 
-    # ✅ 新增你的模型
+    # 新增你的模型
     {
         "id": "your-model-name",      # ollama pull 時的名稱
         "name": "顯示名稱",
@@ -197,24 +195,4 @@ OLLAMA_NUM_PARALLEL=2 ollama serve
 # 修改 main.py 中的 OLLAMA_BASE_URL
 ```
 
----
 
-## ❓ 常見問題
-
-**Q: 後端啟動後顯示「Ollama 未啟動」**  
-A: 確認 Ollama 已安裝並開啟，執行 `ollama list` 測試是否正常。
-
-**Q: 模型回應很慢**  
-A: 改用較小的模型（如 `llama3.2` 2B 版），或確認電腦有 GPU 支援。
-
-**Q: 如何修改系統提示詞（System Prompt）？**  
-A: 在前端對話框送出請求時，API 接受 `system_prompt` 參數。後端預設為繁體中文助理。
-
-**Q: 如何讓後端監聽不同的 port？**  
-A: 修改 `main.py` 最後一行：`uvicorn.run(..., port=你的port)`
-
----
-
-## 📝 授權
-
-本專案為範例程式碼，可自由使用與修改。
